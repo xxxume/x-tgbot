@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X-TG Bot - TG 客服管理面板</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">X</span>
+      <div>
+        <div class="brand-title">X-TG Bot</div>
+        <div class="brand-sub">TG 客服管理面板</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="bot-chip" id="current-bot-label">未选择 Bot</span>
+      <button class="btn ghost" id="btn-manage">管理设置</button>
+      <button class="btn ghost" id="btn-logout">退出</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="bots-panel">
+      <div class="panel-head">
+        <span>机器人</span>
+        <button class="icon-btn" id="btn-add-bot" title="添加 Bot">＋</button>
+      </div>
+      <div id="bot-list" class="bot-list"></div>
+    </aside>
+
+    <section class="conv-panel">
+      <div class="conv-head">
+        <div class="tabs">
+          <button class="tab active" data-archived="0">会话</button>
+          <button class="tab" data-archived="1">归档</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <input id="conv-search" placeholder="搜索用户 / 备注 / ID">
+      </div>
+      <div id="conv-list" class="conv-list"></div>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-head" id="chat-head">
+        <div class="chat-user">
+          <div class="avatar" id="chat-avatar">-</div>
+          <div>
+            <div class="chat-name" id="chat-name">请选择会话</div>
+            <div class="chat-sub" id="chat-sub">从左侧列表打开一个用户会话</div>
+          </div>
+        </div>
+        <div class="chat-actions" id="chat-actions" hidden>
+          <button class="btn small ghost" id="btn-note">备注</button>
+          <button class="btn small ghost" id="btn-archive">归档</button>
+          <button class="btn small ghost danger-text" id="btn-block">拉黑</button>
+        </div>
+      </div>
+
+      <div class="chat-body" id="messages">
+        <div class="empty-state">暂未选择会话</div>
+      </div>
+
+      <div class="composer" id="composer" hidden>
+        <div class="composer-tools">
+          <label class="file-btn">
+            附件
+            <input type="file" id="file-input">
+          </label>
+          <span class="file-name" id="file-name"></span>
+          <span class="composer-hint">Enter 发送 / Shift+Enter 换行</span>
+        </div>
+        <div class="composer-row">
+          <textarea id="message-input" rows="2" placeholder="输入要发送给用户的消息..."></textarea>
+          <button class="btn primary" id="btn-send">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-mask" id="drawer-mask" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head">
+      <div class="drawer-title">管理设置</div>
+      <button class="icon-btn" id="btn-close-drawer" title="关闭">×</button>
+    </div>
+    <div class="drawer-nav" id="drawer-nav">
+      <button data-tab="bot" class="active">Bot 设置</button>
+      <button data-tab="webdav">WebDAV</button>
+      <button data-tab="notify">通知渠道</button>
+      <button data-tab="blocked">拉黑列表</button>
+      <button data-tab="archived">归档会话</button>
+      <button data-tab="logs">运行日志</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

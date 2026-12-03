@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X-TG Bot - 管理员登录</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo">X</div>
+      <h1>X-TG Bot</h1>
+      <p>TG Bot 客服管理面板</p>
+    </div>
+    <form id="login-form" autocomplete="on">
+      <label class="field">
+        <span>管理员账号</span>
+        <input id="username" name="username" autocomplete="username" placeholder="admin" required>
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+      </label>
+      <button class="btn primary block" type="submit" id="login-btn">登录</button>
+      <div id="login-error" class="form-error" hidden></div>
+    </form>
+    <div class="login-foot">X-TG Bot · 仅支持官方 Telegram Bot API</div>
+  </div>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

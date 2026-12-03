@@ -1,0 +1,29 @@
+# 可选：使用 docker compose 部署
+# 1. 复制 .env.example 为 .env 并修改管理员密码
+# 2. docker compose up -d --build
+
+services:
+  x-tg-bot:
+    build: .
+    image: x-tg-bot:latest
+    container_name: x-tg-bot
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    environment:
+      INTERNAL_PORT: "8080"
+      DATA_DIR: /data
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-admin123}"
+      APP_SECRET: "${APP_SECRET:-}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-}"
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB:-45}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      SESSION_TTL_HOURS: "${SESSION_TTL_HOURS:-72}"
+      TZ: Asia/Shanghai
+    volumes:
+      - x-tg-bot-data:/data
+
+volumes:
+  x-tg-bot-data:
